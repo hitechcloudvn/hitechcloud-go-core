@@ -1,8 +1,23 @@
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud Go Core: Cấu hình và middleware webhook dùng chung cho các module web Go của HiTechCloud"></p>
+
 # HiTechCloud Go Core
 
-[English](README.md)
+[English](README.md) · **Tiếng Việt**
 
-Nền tảng dùng chung cho các gói tích hợp framework Go của HiTechCloud (module `hitechcloud-<sản phẩm>-go-web`). Vai trò giống [`hitechcloud/laravel-core`](https://github.com/hitechcloudvn/hitechcloud-laravel-core) với các gói Laravel: ứng dụng thường chỉ khai báo module của sản phẩm, module đó tự kéo module này.
+Thư viện nền của các module `hitechcloud-<sản phẩm>-go-web`. Thư viện đọc cấu hình từ biến môi trường, kiểm chữ ký webhook trước khi handler chạy và chia sẻ client SDK giữa các handler. Phần lớn ứng dụng dùng gián tiếp qua module sản phẩm; chỉ import trực tiếp khi bạn tự viết tích hợp cho một webhook có ký khác. Module gốc cần Go 1.21 trở lên và không có phụ thuộc.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-go-core-vi.pptx), [PDF](docs/presentation/hitechcloud-go-core-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Thư viện có gì: LoadConfig; Middleware webhook; Sự kiện generic; Client trong context; Adapter tách riêng; Trả lỗi dạng JSON"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Đọc → Kiểm tra → Lưu sự kiện → Gọi handler"></p>
+
+## Các module
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-go-core/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-go-core/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 | Module | Đường dẫn import | Nội dung |
 | --- | --- | --- |
@@ -11,7 +26,9 @@ Nền tảng dùng chung cho các gói tích hợp framework Go của HiTechClou
 | Echo v5 | `github.com/hitechcloudvn/hitechcloud-go-core/echo` | `hitechcloudecho.Webhook`, `Event`, `Client`, `ClientFrom` |
 | Fiber v3 | `github.com/hitechcloudvn/hitechcloud-go-core/fiber` | `hitechcloudfiber.Webhook`, `Event`, `Client`, `ClientFrom` |
 
-Mỗi adapter framework là một module Go riêng, nên ứng dụng chỉ dùng net/http không phải tải Gin, Echo hay Fiber.
+Mỗi adapter framework là một module Go riêng, nên ứng dụng chỉ dùng net/http không phải tải Gin, Echo hay Fiber. Thư viện có vai trò giống [`hitechcloud/laravel-core`](https://github.com/hitechcloudvn/hitechcloud-laravel-core) với các gói Laravel.
+
+Các module có sẵn xây trên thư viện này: [Pay Connect](https://github.com/hitechcloudvn/hitechcloud-payconnect-go-web), [Registrar](https://github.com/hitechcloudvn/hitechcloud-registrar-go-web), [Sender](https://github.com/hitechcloudvn/hitechcloud-sender-go-web), [Status Page](https://github.com/hitechcloudvn/hitechcloud-status-page-go-web).
 
 ## Cài đặt
 
@@ -121,3 +138,7 @@ Mỗi bản phát hành gắn tag cho mọi module: `v0.1.0`, `gin/v0.1.0`, `ech
 ## Giấy phép
 
 MIT, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)

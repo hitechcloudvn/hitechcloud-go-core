@@ -1,8 +1,23 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud Go Core: Shared configuration and webhook middleware for the HiTechCloud Go web modules"></p>
+
 # HiTechCloud Go Core
 
-[Tiếng Việt](README.vi.md)
+**English** · [Tiếng Việt](README.vi.md)
 
-Shared foundation for the HiTechCloud Go framework integrations (`hitechcloud-<product>-go-web` modules). It plays the same role as [`hitechcloud/laravel-core`](https://github.com/hitechcloudvn/hitechcloud-laravel-core) for the Laravel packages: applications normally depend on a product module, which depends on this one.
+Base library behind the `hitechcloud-<product>-go-web` modules. It loads settings from the environment, checks webhook signatures before a handler runs and shares an SDK client between handlers. Most applications get it through a product module; import it directly when you write an integration for another signed webhook. The root module needs Go 1.21 or newer and has no dependencies.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-go-core-en.pptx), [PDF](docs/presentation/hitechcloud-go-core-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the library contains: LoadConfig; Webhook middleware; Generic events; Client in context; Separate adapters; JSON error answers"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Read → Verify → Store the event → Call the handler"></p>
+
+## Modules
+
+[![CI](https://github.com/hitechcloudvn/hitechcloud-go-core/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-go-core/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 | Module | Import path | Contents |
 | --- | --- | --- |
@@ -11,7 +26,9 @@ Shared foundation for the HiTechCloud Go framework integrations (`hitechcloud-<p
 | Echo v5 | `github.com/hitechcloudvn/hitechcloud-go-core/echo` | `hitechcloudecho.Webhook`, `Event`, `Client`, `ClientFrom` |
 | Fiber v3 | `github.com/hitechcloudvn/hitechcloud-go-core/fiber` | `hitechcloudfiber.Webhook`, `Event`, `Client`, `ClientFrom` |
 
-Each framework adapter is a separate Go module, so net/http applications never download Gin, Echo or Fiber.
+Each framework adapter is a separate Go module, so net/http applications never download Gin, Echo or Fiber. The library plays the same role as [`hitechcloud/laravel-core`](https://github.com/hitechcloudvn/hitechcloud-laravel-core) does for the Laravel packages.
+
+Ready modules built on it: [Pay Connect](https://github.com/hitechcloudvn/hitechcloud-payconnect-go-web), [Registrar](https://github.com/hitechcloudvn/hitechcloud-registrar-go-web), [Sender](https://github.com/hitechcloudvn/hitechcloud-sender-go-web), [Status Page](https://github.com/hitechcloudvn/hitechcloud-status-page-go-web).
 
 ## Installation
 
@@ -121,3 +138,7 @@ Releases tag every module: `v0.1.0`, `gin/v0.1.0`, `echo/v0.1.0`, `fiber/v0.1.0`
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
